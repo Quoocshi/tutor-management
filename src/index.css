@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --color-paper: #f4f6f3;
+  --color-ink: #1c2b29;
+  --color-soft: #55655f;
+  --color-line: #dbe2dc;
+  --color-brand: #0f5c56;
+  --color-brand-dark: #0a4540;
+  --color-brand-tint: #e1efec;
+  --color-pay: #b8430f;
+  --color-pay-dark: #96350a;
+}
+
+@layer base {
+  html {
+    background: #dfe5df;
+    scroll-padding: 4.5rem 0 6rem; /* chừa thanh trên và thanh tab */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans text-base text-ink antialiased;
+  }
+  button,
+  a,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #e0a02e;
+    outline-offset: 2px;
+  }
+}
+
+@utility frame {
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@utility animate-sheet {
+  animation: sheet-up 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet {
+    animation: none;
+  }
+}

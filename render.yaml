@@ -1,0 +1,10 @@
+# Render Blueprint: trang tĩnh, gói miễn phí. HashRouter nên không cần rewrite.
+services:
+  - type: web
+    name: gia-su-demo
+    runtime: static
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
